@@ -17,16 +17,9 @@ export interface NavItem {
 }
 
 export const DEFAULT_COLLECTIONS: NavSubItem[] = [
-  { label: 'Tote Bags', href: '/collections/tote-bags', description: 'Handblocked & quilted cotton tote bags' },
-  { label: 'Pouch Bags (Toiletry Sets)', href: '/collections/pouch-bags-toiletry-sets', description: 'Organized multi-pouch bag sets' },
-  { label: 'Mobile Sling Bags', href: '/collections/mobile-sling-bags', description: 'Handblocked cotton quilted cross-shoulder slings' },
-  { label: 'Duffle Bags', href: '/collections/duffle-bags', description: 'Artisanal travel & duffle bags' },
-  { label: 'Laptop Bags & Office', href: '/collections/laptop-bags-office-essentials', description: 'Quilted laptop bags & office essentials' },
-  { label: 'Multi-Utility Organizers', href: '/collections/multi-utility-organizers', description: 'Vanity & tool organizers' },
-  { label: 'Sunglasses Covers', href: '/collections/sunglasses-covers', description: 'Crochet & handblock print sunglass cases' },
-  { label: 'Wallets & Clutches', href: '/collections/wallets-clutches', description: 'Structured cotton quilted clutches' },
-  { label: 'Accessories', href: '/collections/accessories', description: 'Handblocked hankies & artisanal items' },
-  { label: 'Kids\' Soft Toys', href: '/collections/kids-soft-toys', description: 'Handcrafted cotton Giraffe & Elephant toys' },
+  { label: 'Tote Bags', href: '/collections/tote-bags', description: 'Artisanal cotton quilted tote bags' },
+  { label: 'Pouch Sets (Set of 3)', href: '/collections/pouch-bags-toiletry-sets', description: 'Handcrafted cotton quilted pouch sets' },
+  { label: 'Mobile Sling Bags', href: '/collections/mobile-sling-bags', description: 'Handcrafted cotton quilted mobile sling bags' },
 ];
 
 export const NAV_ITEMS: NavItem[] = [
@@ -36,16 +29,9 @@ export const NAV_ITEMS: NavItem[] = [
     href: '/collections/all',
     children: [
       { label: 'All Products', href: '/collections/all', description: 'Explore complete handcrafted catalog' },
-      { label: 'Tote Bags', href: '/collections/tote-bags', description: 'Quilted & handblocked canvas totes' },
-      { label: 'Pouch Bags & Toiletry Sets', href: '/collections/pouch-bags-toiletry-sets', description: 'Multi-utility pouch bag sets' },
-      { label: 'Mobile Sling Bags', href: '/collections/mobile-sling-bags', description: 'Cross-shoulder slings & pouches' },
-      { label: 'Duffle Bags', href: '/collections/duffle-bags', description: 'Artisanal weekenders & travel duffles' },
-      { label: 'Laptop Bags & Office', href: '/collections/laptop-bags-office-essentials', description: 'Quilted laptop bags & work totes' },
-      { label: 'Multi-Utility Organizers', href: '/collections/multi-utility-organizers', description: 'Vanity & tool organizers' },
-      { label: 'Sunglasses Covers', href: '/collections/sunglasses-covers', description: 'Structured & crochet sunglass cases' },
-      { label: 'Wallets & Clutches', href: '/collections/wallets-clutches', description: 'Handblocked cotton clutches' },
-      { label: 'Accessories', href: '/collections/accessories', description: 'Hankies, caps & small goods' },
-      { label: 'Kids\' Soft Toys', href: '/collections/kids-soft-toys', description: 'Handcrafted cotton soft toys' },
+      { label: 'Tote Bags', href: '/collections/tote-bags', description: 'Artisanal cotton quilted tote bags' },
+      { label: 'Pouch Sets (Set of 3)', href: '/collections/pouch-bags-toiletry-sets', description: 'Handcrafted cotton quilted pouch sets' },
+      { label: 'Mobile Sling Bags', href: '/collections/mobile-sling-bags', description: 'Handcrafted cotton quilted mobile sling bags' },
     ],
   },
   { label: 'Collections', href: '/collections' },
@@ -61,17 +47,29 @@ export const Navigation: React.FC = () => {
   const collectionsTimeoutRef = useRef<NodeJS.Timeout | null>(null);
   const shopTimeoutRef = useRef<NodeJS.Timeout | null>(null);
 
-  // Compute all available collections (Shopify dynamic list with curated defaults fallback)
+  // Compute all available collections dynamically from Shopify Storefront API
   const collectionsList: NavSubItem[] = React.useMemo(() => {
     if (rootData?.collections && rootData.collections.length > 0) {
-      return rootData.collections.map((col) => ({
-        label: col.title,
-        href: `/collections/${col.handle}`,
-        description: col.description?.replace(/<[^>]*>?/gm, '').trim() || undefined,
-      }));
+      return rootData.collections
+        .filter((col) => col.handle !== 'all' && col.handle !== 'frontpage')
+        .map((col) => ({
+          label: col.title,
+          href: `/collections/${col.handle}`,
+          description: col.description?.replace(/<[^>]*>?/gm, '').trim() || undefined,
+        }));
     }
     return DEFAULT_COLLECTIONS;
   }, [rootData?.collections]);
+
+  // Dynamic Shop categories: "All Products" + live collections from Shopify
+  const shopCategories: NavSubItem[] = React.useMemo(() => [
+    {
+      label: 'All Products',
+      href: '/collections/all',
+      description: 'Explore complete handcrafted catalog',
+    },
+    ...collectionsList,
+  ], [collectionsList]);
 
   const handleCollectionsEnter = () => {
     if (collectionsTimeoutRef.current) clearTimeout(collectionsTimeoutRef.current);
@@ -173,13 +171,13 @@ export const Navigation: React.FC = () => {
                       onClick={() => setIsShopOpen(false)}
                       className="text-xs font-semibold text-[#c4622d] hover:text-[#923f12] flex items-center gap-1 transition-colors"
                     >
-                      <span>Explore All ({shopItem?.children?.length || 0})</span>
+                      <span>Explore All ({shopCategories.length})</span>
                       <ArrowRight className="w-3.5 h-3.5" />
                     </Link>
                   </div>
 
                   <div className="grid grid-cols-2 gap-2">
-                    {shopItem?.children?.map((sub) => (
+                    {shopCategories.map((sub) => (
                       <Link
                         key={sub.href + sub.label}
                         to={sub.href}

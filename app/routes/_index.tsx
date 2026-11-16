@@ -48,7 +48,7 @@ export async function loader({ request, context }: LoaderFunctionArgs) {
   try {
     const response = await storefront.query(HOMEPAGE_QUERY, {
       variables: {
-        collectionsFirst: 6,
+        collectionsFirst: 50,
         featuredProductsFirst: 8,
         allProductsFirst: 250,
       },
@@ -142,57 +142,29 @@ export default function IndexRoute() {
     setCurrentSlide((prev) => (prev + 1) % heroBanners.length);
   };
 
-  // Main Categories List for "Shop By Category" section
-  const mainCategories = [
-    {
-      title: 'Tote Bags',
-      handle: 'tote-bags',
-      href: '/collections/tote-bags',
-      subtitle: 'Quilted & handblocked cotton canvas totes',
-      badge: 'Bags & Totes',
-      image: getImageUrl(allProducts.find((p) => p.title.toLowerCase().includes('tote'))?.featuredImage) || catalogImages[0],
-    },
-    {
-      title: 'Pouch Bags (Toiletry Sets)',
-      handle: 'pouch-bags-toiletry-sets',
-      href: '/collections/pouch-bags-toiletry-sets',
-      subtitle: 'Multi-utility organized pouch sets',
-      badge: 'Pouches',
-      image: getImageUrl(allProducts.find((p) => p.title.toLowerCase().includes('pouch') || p.title.toLowerCase().includes('set'))?.featuredImage) || catalogImages[1],
-    },
-    {
-      title: 'Mobile Sling Bags',
-      handle: 'mobile-sling-bags',
-      href: '/collections/mobile-sling-bags',
-      subtitle: 'Cross-shoulder quilted cotton slings',
-      badge: 'Slings',
-      image: getImageUrl(allProducts.find((p) => p.title.toLowerCase().includes('sling'))?.featuredImage) || catalogImages[2],
-    },
-    {
-      title: 'Duffle Bags',
-      handle: 'duffle-bags',
-      href: '/collections/duffle-bags',
-      subtitle: 'Artisanal weekenders & travel duffle bags',
-      badge: 'Travel',
-      image: getImageUrl(allProducts.find((p) => p.title.toLowerCase().includes('duffle'))?.featuredImage) || catalogImages[3],
-    },
-    {
-      title: 'Laptop Bags & Office',
-      handle: 'laptop-bags-office-essentials',
-      href: '/collections/laptop-bags-office-essentials',
-      subtitle: 'Quilted laptop sleeves & office totes',
-      badge: 'Work & Office',
-      image: getImageUrl(allProducts.find((p) => p.title.toLowerCase().includes('laptop'))?.featuredImage) || catalogImages[4],
-    },
-    {
-      title: 'Multi-Utility Organizers',
-      handle: 'multi-utility-organizers',
-      href: '/collections/multi-utility-organizers',
-      subtitle: 'Signature vanity & tool organizers',
-      badge: 'Organizers',
-      image: getImageUrl(allProducts.find((p) => p.title.toLowerCase().includes('organizer') || p.title.toLowerCase().includes('vanity'))?.featuredImage) || catalogImages[5],
-    },
-  ];
+  // Categories derived strictly from Shopify's actual collections result
+  const shopifyCollections = (collections || []).filter(
+    (c) => c.handle !== 'all' && c.handle !== 'frontpage'
+  );
+
+  const mainCategories = shopifyCollections.map((col, idx) => {
+    const matchedProduct = allProducts.find((p) => {
+      const title = p.title.toLowerCase();
+      return title.includes(col.handle) || title.includes(col.title.toLowerCase());
+    });
+
+    return {
+      title: col.title,
+      handle: col.handle,
+      href: `/collections/${col.handle}`,
+      subtitle: col.description || 'Artisanal handcrafted collection',
+      badge: 'Artisanal',
+      image:
+        getImageUrl(col.image) ||
+        getImageUrl(matchedProduct?.featuredImage) ||
+        catalogImages[idx % Math.max(catalogImages.length, 1)],
+    };
+  });
 
   const schemaJsonLd = {
     '@context': 'https://schema.org',

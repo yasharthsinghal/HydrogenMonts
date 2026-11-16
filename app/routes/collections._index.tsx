@@ -23,10 +23,12 @@ export async function loader({ context, request }: LoaderFunctionArgs) {
   let collections: CollectionCardItem[] = [];
   try {
     const data = await storefront.query(COLLECTIONS_QUERY, {
-      variables: { first: 20 },
+      variables: { first: 50 },
       cache: storefront.CacheNone(),
     });
-    collections = (data.collections?.nodes || []) as CollectionCardItem[];
+    collections = ((data.collections?.nodes || []) as CollectionCardItem[]).filter(
+      (c) => c.handle !== 'all' && c.handle !== 'frontpage'
+    );
   } catch (error) {
     console.error('Collections query error:', error);
   }

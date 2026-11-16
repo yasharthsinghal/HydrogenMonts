@@ -18,14 +18,25 @@ export const MobileNav: React.FC<MobileNavProps> = ({ isOpen, onClose }) => {
 
   const collectionsList: NavSubItem[] = React.useMemo(() => {
     if (rootData?.collections && rootData.collections.length > 0) {
-      return rootData.collections.map((col) => ({
-        label: col.title,
-        href: `/collections/${col.handle}`,
-        description: col.description?.replace(/<[^>]*>?/gm, '').trim() || undefined,
-      }));
+      return rootData.collections
+        .filter((col) => col.handle !== 'all' && col.handle !== 'frontpage')
+        .map((col) => ({
+          label: col.title,
+          href: `/collections/${col.handle}`,
+          description: col.description?.replace(/<[^>]*>?/gm, '').trim() || undefined,
+        }));
     }
     return DEFAULT_COLLECTIONS;
   }, [rootData?.collections]);
+
+  const shopCategories: NavSubItem[] = React.useMemo(() => [
+    {
+      label: 'All Products',
+      href: '/collections/all',
+      description: 'Explore complete handcrafted catalog',
+    },
+    ...collectionsList,
+  ], [collectionsList]);
 
   useEffect(() => {
     if (typeof document === 'undefined') return;
@@ -130,9 +141,9 @@ export const MobileNav: React.FC<MobileNavProps> = ({ isOpen, onClose }) => {
                     >
                       <div className="overflow-hidden">
                         <div className="pl-3 pb-2 flex flex-col gap-1.5 border-l-2 border-[#c4622d]/40 ml-1 mt-1">
-                          {item.children?.map((subItem) => (
+                          {shopCategories.map((subItem) => (
                             <Link
-                              key={subItem.label}
+                              key={subItem.href + subItem.label}
                               to={subItem.href}
                               onClick={onClose}
                               className="py-1 text-xs font-medium text-[#4a4947] hover:text-[#c4622d] transition-colors flex items-center justify-between"
