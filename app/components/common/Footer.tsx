@@ -108,7 +108,7 @@ export const Footer: React.FC = () => {
                   className="text-xl font-bold tracking-widest uppercase text-white"
                   style={{ fontFamily: "'Playfair Display', serif" }}
                 >
-                  MONTS
+                  MONTS INDIA
                 </h4>
                 <p className="text-xs uppercase tracking-[0.2em] text-[#8b7355] mt-0.5 font-medium">
                   Artisanal Handcraft
@@ -116,7 +116,7 @@ export const Footer: React.FC = () => {
               </div>
 
               <p className="text-sm leading-relaxed" style={{ color: 'rgba(255,255,255,0.65)' }}>
-                MONTS brings handcrafted cotton products inspired by Rajasthan's timeless artistry. Our website now features exclusive accessories collections, while our Faridabad store offers suits, bedsheet.
+                MONTS INDIA brings handcrafted cotton products inspired by Rajasthan's timeless artistry. Our website now features exclusive accessories collections, while our Faridabad store offers suits, bedsheet.
               </p>
 
               {/* Contact Details List */}
@@ -124,7 +124,7 @@ export const Footer: React.FC = () => {
                 <div className="flex items-start gap-2.5">
                   <MapPin className="w-4 h-4 text-[#8b7355] shrink-0 mt-0.5" />
                   <span className="leading-snug">
-                    MONTS, Shop No.7 The Emporium, Puri Anand Vilas, Haryana, Faridabad, 121007
+                    MONTS INDIA, Shop No.7 The Emporium, Puri Anand Vilas, Haryana, Faridabad, 121007
                   </span>
                 </div>
 

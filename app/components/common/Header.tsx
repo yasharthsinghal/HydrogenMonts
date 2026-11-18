@@ -135,30 +135,20 @@ export const Header: React.FC<HeaderProps> = ({
             <Menu className="w-5 h-5" />
           </button>
 
-          {/* Logo & Rebrand Notice */}
-          <div className="flex items-center gap-3 shrink-0">
+          {/* Brand Logo - MONTS INDIA (No Monogram) */}
+          <div className="flex items-center shrink-0">
             <Link
               to="/"
-              className="flex items-center shrink-0 hover:opacity-85 transition-opacity"
-              aria-label="MONTS Home"
+              className="flex items-center shrink-0 hover:opacity-85 transition-opacity py-0.5"
+              aria-label="MONTS INDIA"
             >
-              <img
-                src="/monts_logo.png"
-                alt="MONTS"
-                className="h-8 md:h-9.5 w-auto object-contain"
-              />
-            </Link>
-
-            {/* Rebrand Notice Pill */}
-            <div className="hidden lg:flex items-center pl-1">
-              <span className="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full bg-[#f0edea]/85 border border-[#e8e4df] text-[10.5px] text-[#686764] shadow-[0_1px_2px_rgba(0,0,0,0.02)] transition-colors hover:border-[#dac7b4]">
-                <Sparkles className="w-3 h-3 text-[#c4622d] shrink-0" />
-                <span className="tracking-wide whitespace-nowrap">
-                  <span className="font-semibold text-[#1a1a1a]">Vastra by Monty</span> is now{' '}
-                  <span className="font-bold text-[#c4622d] tracking-wide">MONTS</span>
-                </span>
+              <span
+                className="text-xl md:text-2xl font-bold tracking-[0.2em] uppercase text-[#060505]"
+                style={{ fontFamily: "'Playfair Display', serif" }}
+              >
+                MONTS INDIA
               </span>
-            </div>
+            </Link>
           </div>
 
           {/* Center: Desktop Navigation */}

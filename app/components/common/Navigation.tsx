@@ -157,7 +157,7 @@ export const Navigation: React.FC = () => {
                   <div className="flex items-center justify-between pb-3.5 mb-4 border-b border-[#e8e4df]">
                     <div>
                       <span className="text-[10px] font-bold uppercase tracking-[0.2em] text-[#8b7355] block">
-                        Vastra By Monty Catalog
+                        MONTS INDIA Catalog
                       </span>
                       <h3
                         className="text-base font-bold text-[#060505] mt-0.5"

@@ -19,13 +19,13 @@ import {
 
 export const meta: MetaFunction = () => {
   return [
-    { title: 'MONTS | Artisanal Handcrafted Ready-to-Wear & Bags (Vastra by Monty)' },
+    { title: 'MONTS INDIA | Artisanal Handcrafted Ready-to-Wear & Bags' },
     {
       name: 'description',
       content:
-        'Explore artisanal block prints, handcrafted cotton apparel, quilted totes, and minimalist silhouettes on MONTS (formerly Vastra by Monty).',
+        'Explore artisanal block prints, handcrafted cotton apparel, quilted totes, and minimalist silhouettes on MONTS INDIA.',
     },
-    { property: 'og:title', content: 'MONTS | Artisanal Handcrafted Storefront' },
+    { property: 'og:title', content: 'MONTS INDIA | Artisanal Handcrafted Storefront' },
     { property: 'og:type', content: 'website' },
   ];
 };
@@ -90,10 +90,10 @@ export default function IndexRoute() {
   const newArrivalsImage = getImageUrl(allProducts[0]?.featuredImage) || catalogImages[1] || heroImage1;
   const craftImage = getImageUrl(collections[0]?.image) || catalogImages[2] || heroImage1;
 
-  // Hero Slider Banners definition for Vastra by Monty / MONTS
+  // Hero Slider Banners definition
   const heroBanners = [
     {
-      badge: 'Vastra by Monty is now MONTS',
+      badge: 'Handcrafted Heritage',
       title: 'Timeless Luxury, Handcrafted Silhouettes',
       subtitle: 'Artisanal Rajasthan block prints & premium long-staple cotton apparel crafted for contemporary luxury.',
       ctaText: 'Shop All Products',
@@ -172,9 +172,8 @@ export default function IndexRoute() {
       {
         '@type': 'Organization',
         '@id': `${baseUrl}/#organization`,
-        name: 'MONTS',
+        name: 'MONTS INDIA',
         url: baseUrl,
-        logo: `${baseUrl}/logo.png`,
         sameAs: [
           'https://instagram.com',
           'https://facebook.com',
@@ -184,7 +183,7 @@ export default function IndexRoute() {
         '@type': 'WebSite',
         '@id': `${baseUrl}/#website`,
         url: baseUrl,
-        name: 'MONTS',
+        name: 'MONTS INDIA',
         publisher: {
           '@id': `${baseUrl}/#organization`,
         },
@@ -321,7 +320,7 @@ export default function IndexRoute() {
                 className="text-xs uppercase tracking-[0.25em] font-semibold block mb-1 text-[#8b7355]"
                 style={{ fontFamily: "'DM Sans', sans-serif" }}
               >
-                Vastra by Monty Catalog
+                MONTS INDIA Catalog
               </span>
               <h2
                 className="text-3xl md:text-4xl font-bold text-[#060505]"
